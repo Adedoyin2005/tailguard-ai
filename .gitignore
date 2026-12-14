@@ -27,3 +27,11 @@ dist/
 # Logs & OS
 *.log
 .DS_Store
+
+# Demo video & audio working assets
+*.mov
+*.mp4
+*.m4a
+*.wav
+*.mp3
+demo_video/
