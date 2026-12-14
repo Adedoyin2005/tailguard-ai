@@ -2,6 +2,9 @@
 
 **Autonomous Solana long-tail token due-diligence and rug-detection agent**, built for **Long Tail: A CoinGecko API Hackathon on Solana** (AI Agents Track).
 
+- **Live App:** https://tailguard-ai.onrender.com/
+- **GitHub Repo:** https://github.com/Adedoyin2005/tailguard-ai
+
 Click any newly launched Solana liquidity pool on the Launch Radar—or paste any Solana pool or token mint address—to receive an instant **0–100 Safety Score**, verdict badge (`Safe`, `Watch closely`, `High risk`, `Rug alert`), plain-English red and green flags, liquidity pull forensics, top-trader wallet PnL reputation, and a live ticking trade tape (`5m` / `15m` / `1h` buy/sell pressure).
 
 ---
