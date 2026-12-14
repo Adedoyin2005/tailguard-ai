@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Radio Canada Big", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Cool slate palette — every text pair calculated >= 6.1:1 WCAG AA */
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-raised: #1b2335;
+  --line: #263147;
+  --control-border: #64748b;
+
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  /* Single restrained brand accent (marks primary Audit action & focus) */
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-ink: #081018;
+  --focus: #38bdf8;
+
+  /* Semantic risk tones (cool-shifted, never warm/amber/beige) */
+  --safe: #34d399;
+  --safe-tint: #0e2924;
+  --caution: #7dd3fc;
+  --caution-tint: #10253a;
+  --danger: #fb7185;
+  --danger-tint: #2d1420;
+}
+
+@theme {
+  --font-sans: "Radio Canada Big", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-control: var(--control-border);
+
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-safe: var(--safe);
+  --color-safe-tint: var(--safe-tint);
+  --color-caution: var(--caution);
+  --color-caution-tint: var(--caution-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  input,
+  [tabindex] {
+    transition-property: background-color, border-color, color, opacity, transform;
+    transition-duration: 180ms;
+    transition-timing-function: ease-out;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" on, "zero" on;
+}
+
+/* Forensic inspection reticle — TailGuard's single brand highlight */
+.forensic-reticle {
+  position: relative;
+  padding: 0.75rem 1.25rem;
+}
+
+.forensic-reticle::before,
+.forensic-reticle::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.forensic-reticle::before {
+  top: 0;
+  left: 0;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.forensic-reticle::after {
+  right: 0;
+  bottom: 0;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Subtle trade arrival highlight (opacity/surface only, under 400ms) */
+@keyframes trade-enter-buy {
+  0% {
+    background-color: var(--safe-tint);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes trade-enter-sell {
+  0% {
+    background-color: var(--danger-tint);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-trade-buy {
+  animation: trade-enter-buy 350ms ease-out;
+}
+
+.animate-trade-sell {
+  animation: trade-enter-sell 350ms ease-out;
+}
+
+/* Quiet scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--control-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
